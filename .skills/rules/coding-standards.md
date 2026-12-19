@@ -1,40 +1,19 @@
-# Coding standards — patron29.github.io
+# Coding standards
 
-Always-on rules for every change. This repo is a stub: `index.html`
-holds the single line `Hello World` (no doctype, head, or body tags)
-and there is no CSS, JavaScript, framework, or build step. These rules
-cover the placeholder as it stands and the first real page built on it.
+Ids match agentic-scaffold. Numbers that are missing cannot apply here.
 
-## Language and strictness
+- **CS-02** — Match the file you are in: its naming, its layout, its error
+  handling, its test style. Consistency with neighbours beats personal
+  preference.
+- **CS-15** — A comment says why, not what. When you change code, fix or
+  delete the comments it makes untrue.
 
-- Markup is plain static HTML served by GitHub Pages from `main`;
-  there is no compiler, bundler, or language version to pin.
-- Lint gate: none exists (no lint config in the repo). Do not claim a
-  lint command; validate by rendering the page locally instead.
-- Change only the files the task needs. No re-architecting, renames, or
-  migrations as a side effect.
+## This project
 
-## Imports and module layout
-
-- There are no modules, imports, or asset folders. New pages go beside
-  `index.html` at the repo root (one folder per page with its own
-  `index.html` keeps clean `/about/` URLs on Pages without tooling).
-- No client/server boundary exists: everything committed to `main` is
-  public static content if Pages is enabled.
-
-## Domain conventions
-
-- **Markup:** write valid HTML5 (doctype, charset, viewport, title,
-  meta description) once the placeholder is replaced; keep it semantic
-  and dependency-free unless the owner picks a stack.
-- **Styling:** no stylesheet exists yet; a single shared CSS file is
-  enough for a small site (see the project skill playbook).
-- **Error shape:** none — there is no API and no backend.
-- **Logging:** none — there is no JavaScript and no server code. Do not
-  add analytics or tracking scripts without the owner's explicit ask.
-
-## Third-party usage limits
-
-- No third-party SDKs are in use. Do not add CDNs, frameworks, fonts,
-  or trackers without the owner's explicit ask — every addition is
-  public and permanent once pushed to `main`.
+- **CS-19** — Plain HTML with a doctype, language, charset, viewport and
+  title, as in `index.html`. No framework or build step unless the owner
+  picks one. A new page is a folder with its own `index.html`.
+- **CS-21** — There are no automated tests. Check a change by looking: serve
+  the folder with `python3 -m http.server 8000`, open http://localhost:8000
+  at desktop and phone width, and confirm that the page shows, its
+  links work and its pictures load.
