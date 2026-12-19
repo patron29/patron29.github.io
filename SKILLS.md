@@ -1,80 +1,53 @@
-# SKILLS.md — patron29.github.io skills system index
+# patron29.github.io
 
-GitHub Pages user-site repo, currently a hello-world stub (no stack yet).
-Live at https://patron29.github.io if Pages is enabled on `main`.
-Start here, then read the rules in `.skills/rules/` before editing.
-Think of this file as the table of contents: the entry point to
-everything an agent needs for this repo.
+The owner's GitHub Pages site, in plain HTML. Open questions go to the
+repository owner.
 
-## What `.skills/` holds
+This file is the entry point for AI coding assistants. Read it first, every
+session.
 
-- [`.skills/config.yaml`](.skills/config.yaml) — system config: project and
-  version, inventory of rules/agents/prompts paths, pre-submit gates,
-  schedules, and protected paths.
-- [`.skills/rules/`](.skills/rules) — always-on working rules (see below).
-- [`.skills/agents/`](.skills/agents) — task agents:
-  - [code-reviewer](.skills/agents/code-reviewer.md) — review gate
-  - [test-generator](.skills/agents/test-generator.md) — test author
-  - [refactor-specialist](.skills/agents/refactor-specialist.md) — safe refactors
-  - [security-auditor](.skills/agents/security-auditor.md) — security checklist audit
-- [`.skills/prompts/`](.skills/prompts) — reusable prompts:
-  - [adr-generator](.skills/prompts/adr-generator.prompt.md) — draft a new ADR
-  - [bug-analysis](.skills/prompts/bug-analysis.prompt.md) — diagnose a bug
-  - [patron29.github.io](.skills/prompts/skills/patron29.github.io.md) — project-level skill playbook
+## State of the project
 
-## How rules, agents, and prompts are used
+**A placeholder, but live.** `index.html` says only "Hello World". GitHub Pages
+publishes the root of `main` at https://patron29.github.io (checked 2026-12-19),
+so merging to `main` changes the public site.
+Pages serves every file outside the dot folders, this one included.
 
-- **Rules** apply to every change: follow
-  [coding-standards](.skills/rules/coding-standards.md),
-  [testing-guidelines](.skills/rules/testing-guidelines.md), and
-  [security-rules](.skills/rules/security-rules.md) before editing, and
-  re-check the protected paths in `.skills/config.yaml` before submitting.
-- **Agents** are picked per task: a money-path change gets code-reviewer
-  plus security-auditor; new behavior gets test-generator; cleanup gets
-  refactor-specialist. Open the agent file, follow its checklist, and
-  report in its output format.
-- **Prompts** are copy-in starters for recurring jobs: fill the variables
-  at the top of the prompt file, then run its steps in order.
+Do not choose a purpose, design or content for the site: ask the owner.
 
-## Exact commands
+TODO(owner): what should this site become, if anything?
 
-There is no stack: nothing to install, build, test, or lint. The only
-verification possible is serving the file and opening it:
+## Commands
 
 ```bash
-cd /Users/npatron/projects/patron29.github.io
+# Look at the page: open http://localhost:8000, stop with Ctrl+C
 python3 -m http.server 8000
-# open http://localhost:8000/
+
+# Gate: checks these instruction files
+python3 .skills/scripts/validate.py
 ```
 
-Before submitting any change, serve the page locally and confirm it
-renders. There are no test, build, or lint gates yet.
+There is nothing to install, build or test. How to check the page is rule CS-21
+in the coding standards.
 
-## Links
+`gates` in [.skills/config.yaml](.skills/config.yaml) lists the same checks,
+and `protected` there lists files with a condition. Check it before an edit.
 
-Rules:
+## Rules
 
-- [coding-standards](.skills/rules/coding-standards.md)
-- [testing-guidelines](.skills/rules/testing-guidelines.md)
-- [security-rules](.skills/rules/security-rules.md)
+Read agent conduct every session, and the others before a change they cover.
 
-Agents and prompts:
+| Rules | Covers |
+|-------|--------|
+| [Agent conduct](.skills/rules/agent-conduct.md) | Grounding, scope, approvals and honest reporting |
+| [Coding standards](.skills/rules/coding-standards.md) | The page, and how to check a change |
+| [Security rules](.skills/rules/security-rules.md) | What must not go on a public page |
 
-- [code-reviewer](.skills/agents/code-reviewer.md)
-- [test-generator](.skills/agents/test-generator.md)
-- [refactor-specialist](.skills/agents/refactor-specialist.md)
-- [security-auditor](.skills/agents/security-auditor.md)
-- [adr-generator](.skills/prompts/adr-generator.prompt.md)
-- [bug-analysis](.skills/prompts/bug-analysis.prompt.md)
-- [patron29.github.io project skill](.skills/prompts/skills/patron29.github.io.md)
+## Documents
 
-Repo docs:
-
-- [SKILLS.md](SKILLS.md) — this index, read first
-- [README.md](README.md) — project overview (currently a title line only)
-- [index.html](index.html) — the placeholder page
-
-Note: this repo has no CONTRIBUTING.md, CHANGELOG.md, or docs/ folder
-yet. The agent and prompt files reference those paths as the place to
-create them when the site gains real content; do not treat the
-references as existing files.
+| Read | For |
+|------|-----|
+| [README.md](README.md) | How to view and publish the page |
+| [docs/adr/](docs/adr/README.md) | Why significant choices were made (none yet) |
+| [handoff template](docs/runbooks/handoffs/template.md) | Leaving unfinished work for a later session |
+| [.skills/README.md](.skills/README.md) | How these files fit together and how to change them |

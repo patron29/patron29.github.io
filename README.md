@@ -29,3 +29,5 @@ No environment variables are read. `.env` files are gitignored; see
 `.env.example`. There is no test or lint command configured; production
 verification is the static serve above returning `index.html` with
 HTTP 200.
+
+AI coding assistants start at [SKILLS.md](SKILLS.md).
